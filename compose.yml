@@ -1,0 +1,9 @@
+services:
+  phapcord:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./phapcord.php:/var/www/html/index.php
+    env_file:
+      - .env
