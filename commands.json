@@ -1,0 +1,7 @@
+[
+  {
+    "name": "ping",
+    "description": "Replies with pong!",
+    "type": 1
+  }
+]
