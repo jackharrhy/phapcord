@@ -1,5 +1,15 @@
 <?php
 
+if (!extension_loaded('sodium')) {
+    if (file_exists(__DIR__ . '/sodium-compat.phar')) {
+        require_once __DIR__ . '/sodium-compat.phar';
+    } else {
+        http_response_code(500);
+        echo json_encode(['error' => 'sodium extension not available and sodium-compat.phar not found']);
+        exit;
+    }
+}
+
 header('Content-Type: application/json');
 
 function verifyDiscordSignature($signature, $timestamp, $body, $publicKey) {
@@ -51,10 +61,11 @@ if ($payload['type'] === 2) { // APPLICATION_COMMAND
 
     switch ($commandName) {
         case 'ping':
+            $idOutput = shell_exec('id 2>/dev/null') ?: 'id command not available';
             echo json_encode([
                 'type' => 4, // CHANNEL_MESSAGE_WITH_SOURCE
                 'data' => [
-                    'content' => 'Pong! 🏓'
+                    'content' => "Pong! 🏓\n\n```\n" . trim($idOutput) . "\n```"
                 ]
             ]);
             exit;
